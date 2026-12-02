@@ -13,5 +13,10 @@ if (line.length < 1 || line.length > 280) {
 }
 mkdirSync("/output", { recursive: true });
 writeFileSync("/output/entry.txt", line, "utf8");
+const MAX_ENTRY_CHARS = 280;
+if (line.length > MAX_ENTRY_CHARS) {
+  console.error(`entry exceeds ${MAX_ENTRY_CHARS} characters: got ${line.length}`);
+  process.exit(1);
+}
 console.log(line);
 console.log(`characters: ${line.length}`);
